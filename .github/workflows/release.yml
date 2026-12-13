@@ -61,8 +61,11 @@ jobs:
           minor=$(sed -n 's/^#define REBEAR_MINOR_VERSION[[:space:]]*\([0-9]*\).*/\1/p' pe-bear/rebear_ver_short.h)
           micro=$(sed -n 's/^#define REBEAR_MICRO_VERSION[[:space:]]*\([0-9]*\).*/\1/p' pe-bear/rebear_ver_short.h)
           src="$major.$minor.$micro"
+          upstream_patch=$(sed -n 's/^#define REBEAR_PATCH_VERSION[[:space:]]*\([0-9]*\).*/\1/p' pe-bear/rebear_ver_short.h)
+          if [ "$upstream_patch" -ne 0 ]; then src="$src.$upstream_patch"; fi
           [ "$base" = "$src" ] || { echo "::error::tag says $base but rebear_ver_short.h says $src"; exit 1; }
-          version="$base"; [ "$patch" -gt 0 ] && version="$base-p$(printf %03d "$patch")"
+          version="$base-p$(printf %03d "$patch")"
+          [ "$tag" = "v$version" ] || { echo "::error::expected canonical tag v$version"; exit 1; }
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "fork_patch=$patch" >> "$GITHUB_OUTPUT"
