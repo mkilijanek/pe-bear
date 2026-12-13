@@ -33,19 +33,19 @@ UserConfigWindow::UserConfigWindow(QWidget *parent)
 	dirButton.setToolTip(tr("Open"));
 	connect(&dirButton, SIGNAL(clicked()), this, SLOT(onDirChose()));
 	
-	QHBoxLayout *fLayout1 = new QHBoxLayout();
-	QHBoxLayout *fLayout1A = new QHBoxLayout();
-	QHBoxLayout *fLayout2 = new QHBoxLayout();
-	QHBoxLayout *fLayout3 = new QHBoxLayout();
+	QHBoxLayout *fUserDirChooseLayout = new QHBoxLayout();
+	QHBoxLayout *fUserDirChooseLayout2 = new QHBoxLayout();
+	QHBoxLayout *fReloadFileLayout = new QHBoxLayout();
+	QHBoxLayout *fLanguageLayout = new QHBoxLayout();
 	uddDirLabel.setText(tr("User Data Directory: "));
 	languageLabel.setText(tr("Language"));
 
-	fLayout1->addWidget(&uddDirLabel);
-	fLayout1->addLayout(fLayout1A);
-	fLayout1A->addWidget(&uddDirEdit);
-	fLayout1A->addWidget(&dirButton);
-	fLayout3->addWidget(&languageLabel);
-	fLayout3->addWidget(&languageEdit);
+	fUserDirChooseLayout->addWidget(&uddDirLabel);
+	fUserDirChooseLayout->addLayout(fUserDirChooseLayout2);
+	fUserDirChooseLayout2->addWidget(&uddDirEdit);
+	fUserDirChooseLayout2->addWidget(&dirButton);
+	fLanguageLayout->addWidget(&languageLabel);
+	fLanguageLayout->addWidget(&languageEdit);
 	languageEdit.insertItem(0, tr("en_US (default)"));
 	languageEdit.setToolTip(tr("Changing the language version requires application restart"));
 
@@ -54,11 +54,12 @@ UserConfigWindow::UserConfigWindow(QWidget *parent)
 	reloadFileStates.addItem(tr("Ask     "), RELOAD_ASK);
 	reloadFileStates.addItem(tr("Reload  "), RELOAD_AUTO);
 	
-	fLayout2->addWidget(&reloadFileLabel);
-	fLayout2->addWidget(&reloadFileStates);
-	fLayout2->setSizeConstraint(QLayout::SetMaximumSize);
+	fReloadFileLayout->addWidget(&reloadFileLabel);
+	fReloadFileLayout->addWidget(&reloadFileStates);
+	fReloadFileLayout->setSizeConstraint(QLayout::SetMaximumSize);
 	
 	autoSaveTagsCBox.setText(tr("Auto-save tags"));
+	autoSaveTagsCBox.setToolTip(tr("If selected, all tags applied in the currently loaded PE will be saved automatically on exit."));
 
 #ifdef PEBEAR_WITH_UPDATER
 	updatesGroup.setTitle(tr("Updates"));
@@ -96,10 +97,10 @@ UserConfigWindow::UserConfigWindow(QWidget *parent)
 	//buttonLayout->addStretch();
 	buttonLayout->addWidget(&cancelButton);
     
-	topLayout.addLayout(fLayout1);
-	topLayout.addLayout(fLayout3);
+	topLayout.addLayout(fUserDirChooseLayout);
+	topLayout.addLayout(fLanguageLayout);
+	topLayout.addLayout(fReloadFileLayout);
 	topLayout.addWidget(&autoSaveTagsCBox);
-	topLayout.addLayout(fLayout2);
 #ifdef PEBEAR_WITH_UPDATER
 	topLayout.addWidget(&updatesGroup);
 #endif
