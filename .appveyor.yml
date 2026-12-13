@@ -4,7 +4,6 @@ skip_tags: true
 image:
 - Visual Studio 2022
 - macos
-- Ubuntu2204
 
 matrix:
   exclude:
@@ -14,12 +13,8 @@ matrix:
       image: Visual Studio 2017
     - platform: x86
       image: macOS
-    - platform: x86
-      image: Ubuntu2204
     - configuration: Debug
       image: macOS
-    - configuration: Debug
-      image: Ubuntu2204
       
 platform:
   - x64
@@ -42,37 +37,6 @@ environment:
   buildPlatform: $(PLATFORM)
   
 for:  
-  -
-    matrix:
-      only:
-        - image: Ubuntu2204
-
-    install:
-      - git submodule update --init --recursive
-      # AppVeyor rotates the Qt builds on its images, so resolve the newest
-      # Qt6 present rather than naming one directory. before_build runs
-      # `qmake --version`, which fails loudly if nothing was found.
-      - export QTDIR=$(ls -d $HOME/Qt/6.*/gcc_64 2>/dev/null | sort -V | tail -1)
-      - echo "Using Qt at ${QTDIR:-<none found>}"
-      - export LD_LIBRARY_PATH="$QTDIR/lib:$LD_LIBRARY_PATH"
-      - export PATH="$QTDIR/bin:$PATH"
- 
-    before_build:
-      - cmake --version
-      - qmake --version
-
-    build_script:
-      - ./build_qt6.sh
-
-    after_build:
-       - ls
-       - cd build_qt6
-       - tar -czvf ../PE-bear.tar.gz bin/PE-bear
-       - cd ..
-
-    artifacts:
-       - path: PE-bear.tar.gz
-       
   -
     matrix:
       only:
@@ -130,6 +94,7 @@ for:
      - cp "%QT%\bin\Qt%QT_VER%Core%DLL_SUFFIX%" %artifactName%
      - cp "%QT%\bin\Qt%QT_VER%Gui%DLL_SUFFIX%" %artifactName%
      - cp "%QT%\bin\Qt%QT_VER%Widgets%DLL_SUFFIX%" %artifactName%
+     - cp "%QT%\bin\Qt%QT_VER%Network%DLL_SUFFIX%" %artifactName%
      - mkdir %artifactName%\platforms
      - mkdir %artifactName%\styles
      - mkdir %artifactName%\imageformats
