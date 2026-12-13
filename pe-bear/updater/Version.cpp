@@ -22,13 +22,13 @@ namespace {
 }; // namespace
 
 Version::Version()
-	: m_forkPatch(0), m_valid(false)
+	: m_forkPatch(0), m_hasForkSuffix(false), m_valid(false)
 {
 	for (int i = 0; i < ComponentCount; i++) m_parts[i] = 0;
 }
 
-Version::Version(int major, int minor, int micro, int patch, int forkPatch)
-	: m_forkPatch(forkPatch), m_valid(true)
+Version::Version(int major, int minor, int micro, int patch, int forkPatch, bool hasForkSuffix)
+	: m_forkPatch(forkPatch), m_hasForkSuffix(hasForkSuffix || forkPatch > 0), m_valid(true)
 {
 	if (m_forkPatch < 0) {
 		m_valid = false;
@@ -115,13 +115,13 @@ Version Version::fromString(const QString &text)
 		if (!ok || v < 0) return Version();
 		values[i] = v;
 	}
-	return Version(values[0], values[1], values[2], values[3], forkPatch);
+	return Version(values[0], values[1], values[2], values[3], forkPatch, trimmed.contains(QLatin1String("-p")));
 }
 
 Version Version::current()
 {
 	return Version(REBEAR_MAJOR_VERSION, REBEAR_MINOR_VERSION,
-		REBEAR_MICRO_VERSION, REBEAR_PATCH_VERSION, REBEAR_FORK_PATCH);
+		REBEAR_MICRO_VERSION, REBEAR_PATCH_VERSION, REBEAR_FORK_PATCH, true);
 }
 
 QString Version::toString() const
@@ -140,7 +140,7 @@ QString Version::toString() const
 		if (i) out += QLatin1Char('.');
 		out += QString::number(m_parts[i]);
 	}
-	if (m_forkPatch > 0) {
+	if (m_hasForkSuffix) {
 		/* Three digits, as the fork numbers them: p001, p002, ... */
 		out += QLatin1String("-p") + QString::number(m_forkPatch).rightJustified(3, QLatin1Char('0'));
 	}
