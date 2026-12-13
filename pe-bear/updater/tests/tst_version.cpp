@@ -145,7 +145,8 @@ void TestVersion::rendersCanonicalString_data()
 	QTest::newRow("fork patch padded") << "v0.7.2-p7" << "0.7.2-p007";
 	QTest::newRow("fork patch beyond three digits") << "0.7.2-p1234" << "0.7.2-p1234";
 	QTest::newRow("fork patch keeps a fourth component") << "0.7.2.1-p002" << "0.7.2.1-p002";
-	QTest::newRow("fork patch zero is dropped") << "0.7.2-p0" << "0.7.2";
+	QTest::newRow("fork patch zero is retained") << "0.7.2-p0" << "0.7.2-p000";
+	QTest::newRow("four component baseline") << "0.7.2.2-p000" << "0.7.2.2-p000";
 }
 
 void TestVersion::rendersCanonicalString()
