@@ -39,7 +39,7 @@ endif()
 # Rendered the way Version::toString() renders it: three digits after "-p".
 set(_full_version "${_base_version}")
 set(_fork_patch 0)
-if(PEBEAR_FORK_PATCH AND PEBEAR_FORK_PATCH GREATER 0)
+if(DEFINED PEBEAR_FORK_PATCH)
 	set(_fork_patch "${PEBEAR_FORK_PATCH}")
 	set(_fp "${PEBEAR_FORK_PATCH}")
 	string(LENGTH "${_fp}" _fp_len)
