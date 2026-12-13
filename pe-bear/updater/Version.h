@@ -39,7 +39,7 @@ public:
 	static bool looksLikePrerelease(const QString &text);
 
 	Version();
-	Version(int major, int minor, int micro, int patch, int forkPatch = 0);
+	Version(int major, int minor, int micro, int patch, int forkPatch = 0, bool hasForkSuffix = false);
 
 	bool isValid() const { return m_valid; }
 
@@ -65,6 +65,7 @@ public:
 private:
 	int m_parts[ComponentCount];
 	int m_forkPatch;
+	bool m_hasForkSuffix;
 	bool m_valid;
 };
 
